@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>신나예 — NAYE.EXE</title>
+  <meta name="description" content="신나예 — Worldbuilder · Musician · AI Explorer" />
+  <meta property="og:title" content="신나예 — NAYE.EXE" />
+  <meta property="og:description" content="Worldbuilder · Musician · AI Explorer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shinnaye.vercel.app" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@200;300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'base':    '#0A0A0A',
+            'surface': '#111111',
+            'kr-red':  '#D11A2A',
+            'kr-blue': '#1E3A8A',
+            'dim':     '#6B6B6B',
+            'muted':   '#3A3A3A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+          maxWidth: { 'content': '1200px' },
+          letterSpacing: {
+            'editorial': '0.08em',
+          },
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-base text-white font-sans overflow-x-hidden">
+
+  <!-- Grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ===== FIXED HEADER ===== -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="header-logo">NAYE.EXE</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#hero"      class="nav-link">Home</a>
+        <a href="#timeline"  class="nav-link">About</a>
+        <a href="#skills"    class="nav-link">Skills</a>
+        <a href="#contact"   class="nav-link">Collaborate</a>
+      </nav>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="메뉴 열기">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+    <a href="#hero"     class="mobile-nav-link">Home</a>
+    <a href="#timeline" class="mobile-nav-link">About</a>
+    <a href="#skills"   class="mobile-nav-link">Skills</a>
+    <a href="#contact"  class="mobile-nav-link">Collaborate</a>
+  </div>
+
+  <!-- ===== FLOATING MUSIC PLAYER ===== -->
+  <div id="music-player" class="music-player">
+    <button id="music-toggle" class="music-toggle" aria-label="음악 재생/일시정지">
+      <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="display:none">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+    <div class="music-info">
+      <span class="music-track">♪ ambient track</span>
+      <div class="music-progress-bar">
+        <div id="music-progress" class="music-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section id="hero" class="hero-section">
+
+    <!-- Background: slow gradient pulse + noise -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-bg-light"></div>
+    </div>
+
+    <div class="hero-content">
+
+      <!-- Title block (asymmetric, left) -->
+      <div class="hero-title-block">
+
+        <!-- "훔쳐보기" rotated annotation -->
+        <span class="hero-annotation" data-reveal>훔쳐보기</span>
+
+        <!-- Main title -->
+        <h1 class="hero-title" data-reveal>
+          나예<br />여정
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-subtitle" data-reveal>
+          Worldbuilder &nbsp;·&nbsp; Musician &nbsp;·&nbsp; AI Explorer
+        </p>
+
+        <!-- CTA -->
+        <div class="hero-cta" data-reveal>
+          <a href="#contact" class="btn-editorial">
+            <span class="btn-editorial-kr">같이 만들어볼까요?</span>
+            <span class="btn-editorial-en">Let's Build Something</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-line"></div>
+    </div>
+
+  </section>
+
+  <!-- ===== SECTION 2: STORY TIMELINE ===== -->
+  <section id="timeline" class="section-padded">
+    <div class="max-w-content mx-auto px-6">
+      <div class="section-header" data-reveal>
+        <p class="section-label">Origin Story</p>
+        <h2 class="section-title">나의 이야기</h2>
+      </div>
+
+      <div class="timeline-container">
+
+        <div class="timeline-item" data-reveal data-delay="0">
+          <div class="timeline-marker"><span class="timeline-num">01</span></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🌱</div>
+            <h3 class="timeline-chapter">Creative Origin</h3>
+            <p class="timeline-desc">모든 것이 시작된 곳. 만들고 싶다는 충동이 처음 깨어났을 때, 세상이 다르게 보이기 시작했다.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-item--right" data-reveal data-delay="1">
+          <div class="timeline-marker"><span class="timeline-num">02</span></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🎹</div>
+            <h3 class="timeline-chapter">Jazz Piano & Band</h3>
+            <p class="timeline-desc">재즈 피아노와 밴드 활동. 즉흥과 구조 사이에서 음악이 언어가 될 수 있다는 걸 배웠다.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal data-delay="2">
+          <div class="timeline-marker"><span class="timeline-num">03</span></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🎬</div>
+            <h3 class="timeline-chapter">Video Editing / YouTube Dream</h3>
+            <p class="timeline-desc">카메라를 들고 세상을 기록하기 시작했다. 편집의 리듬이 음악과 닮아 있다는 걸 발견했다.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-item--right" data-reveal data-delay="3">
+          <div class="timeline-marker"><span class="timeline-num">04</span></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">☕</div>
+            <h3 class="timeline-chapter">Cafe Founder Story</h3>
+            <p class="timeline-desc">공간을 만든다는 건 세계관을 만드는 일이다. 카페 창업을 통해 브랜딩의 본질을 체감했다.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal data-delay="4">
+          <div class="timeline-marker"><span class="timeline-num">05</span></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🎵</div>
+            <h3 class="timeline-chapter">Album Release</h3>
+            <p class="timeline-desc">첫 앨범. 머릿속에 있던 소리가 세상 밖으로 나왔을 때의 그 감각은 아직도 생생하다.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-item--right" data-reveal data-delay="5">
+          <div class="timeline-marker"><span class="timeline-num">06</span></div>
+          <div class="timeline-card">
+            <div class="timeline-icon">🌸</div>
+            <h3 class="timeline-chapter">Hanbok World</h3>
+            <p class="timeline-desc">한복과 판타지가 만나는 세계관을 인스타그램에서 구축했다. 미감이 곧 세계관이 되는 실험.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal data-delay="6">
+          <div class="timeline-marker"><span class="timeline-num">07</span></div>
+          <div class="timeline-card timeline-card--highlight">
+            <div class="timeline-icon">⚡</div>
+            <h3 class="timeline-chapter">Vibe Coding Awakening</h3>
+            <p class="timeline-desc">AI와 코딩이 만났다. 아이디어와 실행 사이의 거리가 사라지는 새로운 창작 방식을 발견했다.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: SKILLS ===== -->
+  <section id="skills" class="section-padded section-surface">
+    <div class="max-w-content mx-auto px-6">
+      <div class="section-header" data-reveal>
+        <p class="section-label">Capabilities</p>
+        <h2 class="section-title">무엇을 할 수 있나</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="skill-card" data-reveal data-delay="0">
+          <div class="skill-icon">🎵</div>
+          <h3 class="skill-title">Music Production</h3>
+          <p class="skill-desc">작곡, 편곡, 미디 프로덕션. 감정을 소리로 설계하는 일.</p>
+        </div>
+        <div class="skill-card" data-reveal data-delay="1">
+          <div class="skill-icon">🌍</div>
+          <h3 class="skill-title">Story Worldbuilding</h3>
+          <p class="skill-desc">세계관 설계와 내러티브 구축. 브랜드를 하나의 우주로 만든다.</p>
+        </div>
+        <div class="skill-card" data-reveal data-delay="2">
+          <div class="skill-icon">🎬</div>
+          <h3 class="skill-title">Video Direction</h3>
+          <p class="skill-desc">촬영, 편집, 컬러그레이딩. 움직이는 이미지로 이야기를 만든다.</p>
+        </div>
+        <div class="skill-card" data-reveal data-delay="3">
+          <div class="skill-icon">🔬</div>
+          <h3 class="skill-title">Creative Experimentation</h3>
+          <p class="skill-desc">장르와 형식의 경계를 허무는 실험적 접근. 정답보다 질문이 먼저.</p>
+        </div>
+        <div class="skill-card" data-reveal data-delay="4">
+          <div class="skill-icon">🤖</div>
+          <h3 class="skill-title">AI Prototyping</h3>
+          <p class="skill-desc">AI 도구를 활용한 빠른 아이디어 검증과 프로토타입 제작.</p>
+        </div>
+        <div class="skill-card" data-reveal data-delay="5">
+          <div class="skill-icon">⚡</div>
+          <h3 class="skill-title">Vibe Coding</h3>
+          <p class="skill-desc">직관과 AI로 인터랙티브 경험을 만드는 새로운 창작 방식.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: WORKS & MEDIA ===== -->
+  <section id="works" class="section-padded">
+    <div class="max-w-content mx-auto px-6">
+      <div class="section-header" data-reveal>
+        <p class="section-label">Works & Media</p>
+        <h2 class="section-title">작업들</h2>
+      </div>
+
+      <!-- Works grid — populated by JS (Supabase or static fallback) -->
+      <div id="works-grid" class="works-grid">
+        <!-- Loading state -->
+        <div class="works-loading" id="works-loading">
+          <div class="works-loading-spinner"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: CREATOR GENERATOR ===== -->
+  <section id="generator" class="section-padded section-surface">
+    <div class="max-w-content mx-auto px-6 text-center">
+      <div class="section-header" data-reveal>
+        <p class="section-label">Creator Generator</p>
+        <h2 class="section-title">당신은 어떤 크리에이터인가</h2>
+        <p class="text-dim mt-4 text-base" style="color:#6B6B6B">버튼을 눌러 당신의 정체성을 발견하세요</p>
+      </div>
+
+      <div class="gacha-avatar-wrap" data-reveal>
+        <div id="gacha-avatar" class="gacha-avatar">
+          <div class="pixel-avatar">
+            <div class="pixel-grid" id="pixel-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gacha-result mt-8" data-reveal>
+        <p class="gacha-label">Your Creator Type</p>
+        <div id="gacha-identity" class="gacha-identity-text">???</div>
+      </div>
+
+      <div class="mt-10" data-reveal>
+        <button id="gacha-btn" class="btn-editorial btn-editorial--gacha">
+          <span class="btn-editorial-kr">⚡ GENERATE</span>
+        </button>
+      </div>
+
+      <div id="gacha-cta" class="gacha-cta hidden mt-12">
+        <p style="color:#6B6B6B;margin-bottom:1.5rem">Want to build something together?</p>
+        <a href="#contact" class="btn-editorial">
+          <span class="btn-editorial-kr">같이 만들어볼까요?</span>
+          <span class="btn-editorial-en">Collaborate</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: CONTACT ===== -->
+  <section id="contact" class="section-padded">
+    <div class="max-w-content mx-auto px-6 text-center">
+      <div class="section-header" data-reveal>
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">함께 만들어요</h2>
+        <p class="mt-4 text-base max-w-xl mx-auto" style="color:#6B6B6B">
+          새로운 걸 만들고 싶다면, 함께하고 싶다면 편하게 연락하세요.
+        </p>
+      </div>
+
+      <div class="contact-links" data-reveal>
+        <a href="mailto:hello@shinnaye.com" class="contact-link">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <span class="contact-label">Email</span>
+          <span class="contact-handle">hello@shinnaye.com</span>
+        </a>
+        <a href="https://instagram.com/shinnaye" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="contact-label">Instagram</span>
+          <span class="contact-handle">@shinnaye</span>
+        </a>
+        <a href="https://youtube.com/@shinnaye" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+              <path d="M23 7s-.3-1.9-1.2-2.7c-1.1-1.2-2.4-1.2-3-1.3C16.1 3 12 3 12 3s-4.1 0-6.8.2c-.6.1-1.9.1-3 1.3C1.3 5.3 1 7 1 7S.7 9.1.7 11.3v2c0 2.1.3 4.3.3 4.3s.3 1.9 1.2 2.7c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.7 12 21.7 12 21.7s4.1 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.7 1.2-2.7s.3-2.1.3-4.3v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/>
+            </svg>
+          </div>
+          <span class="contact-label">YouTube</span>
+          <span class="contact-handle">@shinnaye</span>
+        </a>
+        <a href="https://github.com/shinnaye" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.4.6.1.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.28-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </div>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-handle">@shinnaye</span>
+        </a>
+      </div>
+
+      <p class="mt-20 text-sm" style="color:#3A3A3A">© 2025 신나예. Built with Vibe Coding.</p>
+    </div>
+  </section>
+
+  <!-- ===== MODAL ===== -->
+  <div id="modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button id="modal-close" class="modal-close" aria-label="닫기">✕</button>
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="js/scroll.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/gacha.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

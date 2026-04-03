@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAYE.EXE — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg:      #0A0A0A;
+      --surface: #111111;
+      --border:  #2A2A2A;
+      --dim:     #6B6B6B;
+      --red:     #D11A2A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; min-height: 100vh; }
+    input, textarea, select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 0.65rem 0.85rem;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: rgba(255,255,255,0.25); }
+    label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: 0.4rem; }
+    .field { margin-bottom: 1.25rem; }
+    .btn { padding: 0.65rem 1.5rem; border: 1px solid var(--border); background: transparent; color: #fff; font-family: inherit; font-size: 0.825rem; cursor: pointer; letter-spacing: 0.08em; transition: border-color 0.2s, background 0.2s; }
+    .btn:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+    .btn-primary { background: var(--red); border-color: var(--red); }
+    .btn-primary:hover { background: #b01520; border-color: #b01520; }
+    .btn-danger { border-color: rgba(209,26,42,0.4); color: var(--red); }
+    .btn-danger:hover { background: rgba(209,26,42,0.08); }
+    .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.75rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; }
+    .badge { display: inline-block; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); padding: 0.2rem 0.5rem; border: 1px solid rgba(209,26,42,0.3); }
+    .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--surface); border: 1px solid var(--border); padding: 0.75rem 1.25rem; font-size: 0.825rem; z-index: 999; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+    .toast.show { opacity: 1; pointer-events: auto; }
+    .toast.success { border-color: rgba(34,197,94,0.4); color: #4ade80; }
+    .toast.error   { border-color: rgba(209,26,42,0.4); color: var(--red); }
+    .work-row { display: grid; grid-template-columns: 60px 1fr 1fr auto; gap: 1rem; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border); }
+    .work-thumb { width: 52px; height: 52px; object-fit: cover; background: var(--border); display: block; }
+    .work-thumb-placeholder { width: 52px; height: 52px; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+    .section-title { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); margin-bottom: 1.5rem; }
+    .tag { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); }
+  </style>
+</head>
+<body>
+
+  <!-- ===== LOGIN GATE ===== -->
+  <div id="login-gate" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
+    <div style="width:100%;max-width:360px;">
+      <p style="font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--dim);margin-bottom:0.5rem;">NAYE.EXE</p>
+      <h1 style="font-size:1.5rem;font-weight:300;margin-bottom:2rem;">Admin</h1>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login-pw" placeholder="비밀번호 입력" autocomplete="current-password" />
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="attemptLogin()">Enter</button>
+      <p id="login-error" style="color:var(--red);font-size:0.8rem;margin-top:0.75rem;display:none;">비밀번호가 틀렸습니다.</p>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div id="admin-panel" style="display:none;">
+
+    <!-- Header -->
+    <header style="position:sticky;top:0;z-index:50;background:rgba(10,10,10,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <span style="font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--dim);">NAYE.EXE</span>
+        <span style="margin-left:1rem;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;">Admin</span>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:center;">
+        <a href="index.html" class="btn btn-sm" target="_blank">사이트 보기 →</a>
+        <button class="btn btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div style="max-width:960px;margin:0 auto;padding:2.5rem 2rem;">
+
+      <!-- ── Supabase 연결 상태 ── -->
+      <div id="supabase-warning" class="card" style="border-color:rgba(209,26,42,0.4);margin-bottom:2rem;display:none;">
+        <p style="color:var(--red);font-size:0.825rem;font-weight:500;margin-bottom:0.5rem;">⚠ Supabase 미연결</p>
+        <p style="color:var(--dim);font-size:0.8rem;line-height:1.7;">
+          <code style="background:#1a1a1a;padding:0.1rem 0.3rem;font-size:0.75rem;">js/main.js</code> 상단의
+          <code style="background:#1a1a1a;padding:0.1rem 0.3rem;font-size:0.75rem;">SUPABASE_URL</code>과
+          <code style="background:#1a1a1a;padding:0.1rem 0.3rem;font-size:0.75rem;">SUPABASE_ANON_KEY</code>를 설정해주세요.
+        </p>
+      </div>
+
+      <!-- ── 작품 추가 폼 ── -->
+      <section style="margin-bottom:3rem;">
+        <p class="section-title">작품 추가 / 수정</p>
+        <div class="card">
+          <input type="hidden" id="edit-id" value="" />
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="field">
+              <label>제목 *</label>
+              <input type="text" id="f-title" placeholder="Jazz Piano Session" />
+            </div>
+            <div class="field">
+              <label>카테고리</label>
+              <input type="text" id="f-category" placeholder="Live Performance" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>설명</label>
+            <textarea id="f-desc" rows="3" placeholder="작품 설명을 입력하세요..."></textarea>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="field">
+              <label>이미지 파일 업로드</label>
+              <input type="file" id="f-image-file" accept="image/*" onchange="previewImage(this)" />
+              <p style="font-size:0.7rem;color:var(--dim);margin-top:0.35rem;">Supabase Storage에 자동 업로드</p>
+            </div>
+            <div class="field">
+              <label>또는 이미지 URL</label>
+              <input type="url" id="f-image-url" placeholder="https://..." />
+            </div>
+          </div>
+
+          <!-- 이미지 미리보기 -->
+          <div id="image-preview-wrap" style="margin-bottom:1.25rem;display:none;">
+            <label>미리보기</label>
+            <img id="image-preview" src="" alt="preview" style="max-width:200px;max-height:150px;object-fit:cover;margin-top:0.4rem;border:1px solid var(--border);" />
+          </div>
+
+          <div class="field">
+            <label>영상 URL (YouTube embed 또는 직접 링크)</label>
+            <input type="url" id="f-video-url" placeholder="https://youtube.com/embed/..." />
+          </div>
+
+          <div class="field">
+            <label>외부 링크 (선택)</label>
+            <input type="url" id="f-link" placeholder="https://..." />
+          </div>
+
+          <div class="field">
+            <label>순서 (낮을수록 앞)</label>
+            <input type="number" id="f-order" placeholder="0" value="0" style="width:100px;" />
+          </div>
+
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <button class="btn btn-primary" onclick="saveWork()">저장</button>
+            <button class="btn" onclick="resetForm()">취소</button>
+            <span id="form-status" style="font-size:0.8rem;color:var(--dim);"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 작품 목록 ── -->
+      <section>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <p class="section-title" style="margin-bottom:0;">작품 목록</p>
+          <button class="btn btn-sm" onclick="loadWorks()">새로고침</button>
+        </div>
+
+        <div id="works-list" class="card" style="padding:0;">
+          <div style="padding:3rem;text-align:center;color:var(--dim);font-size:0.825rem;">
+            불러오는 중...
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ─────────────────────────────────────────────
+    // CONFIG — Supabase에서 복사한 값을 여기에 넣으세요
+    // ─────────────────────────────────────────────
+    const ADMIN_PASSWORD = 'naye2025'; // ← 원하는 비밀번호로 변경
+
+    // js/main.js 의 값과 동일하게 맞춰야 함
+    const SUPABASE_URL      = 'YOUR_SUPABASE_URL';   // ← 변경 필요
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // ← 변경 필요
+
+    // ─────────────────────────────────────────────
+    let supabase = null;
+
+    function initSupabase() {
+      if (SUPABASE_URL === 'YOUR_SUPABASE_URL') {
+        document.getElementById('supabase-warning').style.display = 'block';
+        return false;
+      }
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      return true;
+    }
+
+    // ── Login ────────────────────────────────────
+    function attemptLogin() {
+      const pw = document.getElementById('login-pw').value;
+      if (pw === ADMIN_PASSWORD) {
+        sessionStorage.setItem('naye_admin', '1');
+        showAdmin();
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    }
+
+    function showAdmin() {
+      document.getElementById('login-gate').style.display  = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+      initSupabase();
+      loadWorks();
+    }
+
+    function logout() {
+      sessionStorage.removeItem('naye_admin');
+      location.reload();
+    }
+
+    document.getElementById('login-pw').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') attemptLogin();
+    });
+
+    // Auto-login if session exists
+    if (sessionStorage.getItem('naye_admin') === '1') showAdmin();
+
+    // ── Toast ────────────────────────────────────
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => { t.className = 'toast'; }, 3000);
+    }
+
+    // ── Image Preview ────────────────────────────
+    function previewImage(input) {
+      const wrap = document.getElementById('image-preview-wrap');
+      const img  = document.getElementById('image-preview');
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          img.src = e.target.result;
+          wrap.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // ── Form reset ───────────────────────────────
+    function resetForm() {
+      document.getElementById('edit-id').value     = '';
+      document.getElementById('f-title').value     = '';
+      document.getElementById('f-category').value  = '';
+      document.getElementById('f-desc').value      = '';
+      document.getElementById('f-image-file').value = '';
+      document.getElementById('f-image-url').value = '';
+      document.getElementById('f-video-url').value = '';
+      document.getElementById('f-link').value      = '';
+      document.getElementById('f-order').value     = '0';
+      document.getElementById('image-preview-wrap').style.display = 'none';
+      document.getElementById('form-status').textContent = '';
+    }
+
+    // ── Load works ───────────────────────────────
+    async function loadWorks() {
+      const list = document.getElementById('works-list');
+      list.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--dim);font-size:0.825rem;">불러오는 중...</div>';
+
+      if (!supabase) {
+        // Static fallback display
+        list.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--dim);font-size:0.825rem;">Supabase 연결 후 목록을 볼 수 있어요.</div>';
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('works')
+        .select('*')
+        .order('display_order', { ascending: true });
+
+      if (error) {
+        list.innerHTML = `<div style="padding:2rem;text-align:center;color:var(--red);font-size:0.825rem;">오류: ${error.message}</div>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        list.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--dim);font-size:0.825rem;">아직 등록된 작품이 없어요.</div>';
+        return;
+      }
+
+      list.innerHTML = data.map(w => `
+        <div class="work-row" data-id="${w.id}">
+          <div>
+            ${w.image_url
+              ? `<img class="work-thumb" src="${w.image_url}" alt="${w.title}" />`
+              : `<div class="work-thumb-placeholder">🎨</div>`}
+          </div>
+          <div>
+            <p style="font-size:0.9rem;font-weight:400;margin-bottom:0.2rem;">${w.title}</p>
+            ${w.category ? `<span class="tag">${w.category}</span>` : ''}
+          </div>
+          <div>
+            <p style="font-size:0.75rem;color:var(--dim);line-height:1.6;max-width:240px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">
+              ${w.description || '—'}
+            </p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-shrink:0;">
+            <button class="btn btn-sm" onclick="editWork(${JSON.stringify(w).replace(/"/g, '&quot;')})">수정</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteWork('${w.id}')">삭제</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ── Edit work ────────────────────────────────
+    function editWork(w) {
+      document.getElementById('edit-id').value     = w.id;
+      document.getElementById('f-title').value     = w.title || '';
+      document.getElementById('f-category').value  = w.category || '';
+      document.getElementById('f-desc').value      = w.description || '';
+      document.getElementById('f-image-url').value = w.image_url || '';
+      document.getElementById('f-video-url').value = w.video_url || '';
+      document.getElementById('f-link').value      = w.link_url || '';
+      document.getElementById('f-order').value     = w.display_order ?? 0;
+
+      if (w.image_url) {
+        document.getElementById('image-preview').src = w.image_url;
+        document.getElementById('image-preview-wrap').style.display = 'block';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('form-status').textContent = '수정 모드';
+    }
+
+    // ── Save work ────────────────────────────────
+    async function saveWork() {
+      const title = document.getElementById('f-title').value.trim();
+      if (!title) { showToast('제목을 입력해주세요', 'error'); return; }
+
+      const statusEl = document.getElementById('form-status');
+      statusEl.textContent = '저장 중...';
+
+      let imageUrl = document.getElementById('f-image-url').value.trim();
+
+      // Upload image file if provided
+      const fileInput = document.getElementById('f-image-file');
+      if (supabase && fileInput.files && fileInput.files[0]) {
+        statusEl.textContent = '이미지 업로드 중...';
+        const file = fileInput.files[0];
+        const fileName = `${Date.now()}_${file.name.replace(/\s/g, '_')}`;
+
+        const { data: uploadData, error: uploadErr } = await supabase
+          .storage
+          .from('works-media')
+          .upload(fileName, file, { upsert: true });
+
+        if (uploadErr) {
+          showToast('이미지 업로드 실패: ' + uploadErr.message, 'error');
+          statusEl.textContent = '';
+          return;
+        }
+
+        const { data: urlData } = supabase.storage
+          .from('works-media')
+          .getPublicUrl(fileName);
+        imageUrl = urlData.publicUrl;
+      }
+
+      const payload = {
+        title,
+        category:      document.getElementById('f-category').value.trim() || null,
+        description:   document.getElementById('f-desc').value.trim()     || null,
+        image_url:     imageUrl || null,
+        video_url:     document.getElementById('f-video-url').value.trim() || null,
+        link_url:      document.getElementById('f-link').value.trim()      || null,
+        display_order: parseInt(document.getElementById('f-order').value) || 0,
+      };
+
+      if (!supabase) {
+        showToast('Supabase 미연결 — 설정 필요', 'error');
+        statusEl.textContent = '';
+        return;
+      }
+
+      const editId = document.getElementById('edit-id').value;
+      let result;
+
+      if (editId) {
+        result = await supabase.from('works').update(payload).eq('id', editId);
+      } else {
+        result = await supabase.from('works').insert(payload);
+      }
+
+      if (result.error) {
+        showToast('저장 실패: ' + result.error.message, 'error');
+        statusEl.textContent = '';
+        return;
+      }
+
+      showToast(editId ? '수정 완료!' : '추가 완료!', 'success');
+      resetForm();
+      loadWorks();
+    }
+
+    // ── Delete work ──────────────────────────────
+    async function deleteWork(id) {
+      if (!confirm('정말 삭제할까요?')) return;
+      if (!supabase) { showToast('Supabase 미연결', 'error'); return; }
+
+      const { error } = await supabase.from('works').delete().eq('id', id);
+      if (error) { showToast('삭제 실패: ' + error.message, 'error'); return; }
+
+      showToast('삭제 완료', 'success');
+      loadWorks();
+    }
+  </script>
+</body>
+</html>
