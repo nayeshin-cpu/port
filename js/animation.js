@@ -127,18 +127,8 @@ function initAnimations() {
     });
   }
 
-  // ── Hero orbs: parallax ────────────────────────────────────────────
-  gsap.to('.orb-purple', {
-    y: -60,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '#hero',
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-    },
-  });
-  gsap.to('.orb-cyan', {
+  // ── Hero background light: subtle parallax ─────────────────────────
+  gsap.to('.hero-bg-light', {
     y: -40,
     ease: 'none',
     scrollTrigger: {

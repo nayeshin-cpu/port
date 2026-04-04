@@ -7,29 +7,61 @@
 // Supabase 설정 — 아래 두 값을 Supabase 대시보드에서 복사해서 붙여넣으세요
 // Project Settings → API 에서 확인
 // ─────────────────────────────────────────────
-const SUPABASE_URL      = 'YOUR_SUPABASE_URL';      // 예: https://xxxx.supabase.co
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // 예: eyJhbGci...
+const SUPABASE_URL = 'https://wlehiqfirzetendossrc.supabase.co'; // 예: https://xxxx.supabase.co
+const SUPABASE_ANON_KEY = 'sb_publishable_7KpMGIeRYfeRZjm81yckUg_iJ3xdPO2'; // 예: eyJhbGci...
 
 // ─────────────────────────────────────────────
-// Static fallback works (Supabase 연결 전 또는 오류 시 표시)
+// 정적 fallback 작업 목록 (admin.html에서 실제 사진을 올리면 자동 교체)
 // ─────────────────────────────────────────────
 const STATIC_WORKS = [
-  { id: 's1', title: 'Jazz Piano Session',  category: 'Live Performance', description: '재즈 피아노 라이브 퍼포먼스. 즉흥 연주와 클래식 재즈 스탠다드.', image_url: null, video_url: null, emoji: '🎹' },
-  { id: 's2', title: 'Album Release',       category: 'Music',            description: '첫 정규 앨범. 5개 트랙, 28분.', image_url: null, video_url: null, emoji: '🎵' },
-  { id: 's3', title: 'Cinematic Edit',      category: 'Video',            description: '감성 영상 편집 프로젝트. 컬러그레이딩과 사운드 디자인.', image_url: null, video_url: null, emoji: '🎬' },
-  { id: 's4', title: 'Hanbok World',        category: 'Instagram Universe', description: '한복과 판타지 세계관이 만나는 인스타그램 유니버스.', image_url: null, video_url: null, emoji: '🌸' },
-  { id: 's5', title: 'Cafe Branding',       category: 'Brand Design',     description: '카페 창업 브랜딩 프로젝트. 공간 컨셉, 로고, 메뉴 디자인.', image_url: null, video_url: null, emoji: '☕' },
-  { id: 's6', title: 'NAYE.EXE',            category: 'Vibe Coding',      description: '지금 보고 있는 이 사이트. AI와 함께 바이브 코딩으로 만든 포트폴리오.', image_url: null, video_url: null, emoji: '⚡' },
-];
-
-// Gradient colors for placeholder thumbnails
-const THUMB_GRADIENTS = [
-  'linear-gradient(135deg, #1a1a2e 0%, #3A1A4A 100%)',
-  'linear-gradient(135deg, #1a2a1a 0%, #2A3A1A 100%)',
-  'linear-gradient(135deg, #1a1a3a 0%, #1A2A4A 100%)',
-  'linear-gradient(135deg, #2a1a1a 0%, #3A1A1A 100%)',
-  'linear-gradient(135deg, #1a2a2a 0%, #1A3A3A 100%)',
-  'linear-gradient(135deg, #2a2a1a 0%, #3A3A1A 100%)',
+  {
+    id: 's1',
+    title: '재즈 피아노 세션',
+    category: '라이브 퍼포먼스',
+    description: '재즈 피아노 라이브 연주. 즉흥 연주와 클래식 재즈 스탠다드를 오가는 공연.',
+    image_url: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=900&q=80&auto=format&fit=crop',
+    video_url: null, dark: false,
+  },
+  {
+    id: 's2',
+    title: 'Hanbok Universe',
+    category: '인스타그램 세계관',
+    description: '한복과 판타지가 만나는 비주얼 유니버스. 독자적 세계관.',
+    image_url: 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=900&q=80&auto=format&fit=crop',
+    video_url: null, dark: true,
+  },
+  {
+    id: 's3',
+    title: '첫 번째 앨범',
+    category: '음악',
+    description: '머릿속에 있던 소리가 세상 밖으로 나온 첫 정규 앨범. 5개 트랙, 28분.',
+    image_url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=900&q=80&auto=format&fit=crop',
+    video_url: null, dark: false,
+  },
+  {
+    id: 's4',
+    title: '시네마틱 편집',
+    category: '영상',
+    description: '감성 영상 편집 프로젝트. 컬러그레이딩과 사운드 디자인.',
+    image_url: 'https://images.unsplash.com/photo-1536240478700-b869ad10d2ba?w=900&q=80&auto=format&fit=crop',
+    video_url: null, dark: true,
+  },
+  {
+    id: 's5',
+    title: '카페 브랜딩',
+    category: '브랜드 디자인',
+    description: '카페 창업 브랜딩 프로젝트. 공간 컨셉, 로고, 메뉴 디자인까지.',
+    image_url: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=80&auto=format&fit=crop',
+    video_url: null, dark: false,
+  },
+  {
+    id: 's6',
+    title: 'NAYE.EXE',
+    category: '바이브 코딩',
+    description: '지금 보고 있는 이 사이트. AI와 함께 바이브 코딩으로 만든 포트폴리오.',
+    image_url: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=80&auto=format&fit=crop',
+    video_url: null, dark: true,
+  },
 ];
 
 let supabaseClient = null;
@@ -52,7 +84,7 @@ function initSupabase() {
 
 // ── Works: fetch & render ────────────────────
 async function loadWorks() {
-  const grid   = document.getElementById('works-grid');
+  const grid = document.getElementById('works-grid');
   const loading = document.getElementById('works-loading');
 
   if (!grid) return;
@@ -80,35 +112,50 @@ function renderWorks(container, works) {
   container.innerHTML = '';
 
   if (!works || works.length === 0) {
-    container.innerHTML = '<div class="works-empty">아직 등록된 작품이 없어요.</div>';
+    container.innerHTML = '<div style="grid-column:1/-1;padding:4rem;text-align:center;color:#777;font-size:0.875rem;">아직 등록된 작품이 없어요.</div>';
     return;
   }
 
+  const PLACEHOLDERS = ['🎹','🌸','🎵','🎬','☕','⚡','🌍','🎨'];
+  const BG_LIGHT = [
+    'background:linear-gradient(135deg,#EDE9DF,#DDD5C5)',
+    'background:linear-gradient(135deg,#E8EDF0,#D5DDE5)',
+    'background:linear-gradient(135deg,#EDE9E0,#E0DCCC)',
+    'background:linear-gradient(135deg,#EAE5F0,#DDD5E8)',
+  ];
+  const BG_DARK = [
+    'background:linear-gradient(135deg,#1a1a1a,#2a1a1a)',
+    'background:linear-gradient(135deg,#1a1a2a,#2a1a2a)',
+    'background:linear-gradient(135deg,#111,#1a2a1a)',
+  ];
+
   works.forEach((w, i) => {
     const card = document.createElement('div');
-    card.className = 'work-card';
-    card.dataset.workId = w.id;
+    const isFeatured = i % 3 === 0;
+    const isDark = w.dark || false;
 
-    const gradient = THUMB_GRADIENTS[i % THUMB_GRADIENTS.length];
-    const emoji    = w.emoji || '🎨';
+    card.className = 'work-card'
+      + (isFeatured ? ' work-card--featured' : '')
+      + (isDark ? ' work-card--dark' : '');
 
-    let thumbInner = '';
+    let photoHtml = '';
     if (w.image_url) {
-      thumbInner = `<img src="${w.image_url}" alt="${w.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'" />`;
+      photoHtml = `<img class="work-photo" src="${w.image_url}" alt="${w.title}" loading="lazy" />`;
     } else {
-      thumbInner = `<span style="font-size:2.5rem">${emoji}</span>`;
+      const bgStyles = isDark ? BG_DARK : BG_LIGHT;
+      const bgStyle = bgStyles[i % bgStyles.length];
+      const emoji = w.emoji || PLACEHOLDERS[i % PLACEHOLDERS.length];
+      photoHtml = `<div class="work-photo-placeholder" style="${bgStyle}">${emoji}</div>`;
     }
 
     card.innerHTML = `
-      <div class="work-thumb">
-        <div class="work-thumb-inner" style="background:${gradient}">
-          ${thumbInner}
-        </div>
+      <div class="work-photo-wrap">${photoHtml}</div>
+      <div class="work-info">
+        ${w.category ? `<span class="work-category">${w.category}</span>` : ''}
+        <h3 class="work-title">${w.title}</h3>
       </div>
       <div class="work-overlay">
-        <p class="work-category">${w.category || ''}</p>
-        <h3 class="work-title">${w.title}</h3>
-        <span class="work-view">자세히 보기 →</span>
+        <span class="work-view-btn">자세히 보기</span>
       </div>
     `;
 
@@ -116,15 +163,12 @@ function renderWorks(container, works) {
     container.appendChild(card);
   });
 
-  // Trigger GSAP re-scan for new elements
-  if (typeof ScrollTrigger !== 'undefined') {
-    ScrollTrigger.refresh();
-  }
+  if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
 }
 
 // ── Work Modal ───────────────────────────────
 function openWorkModal(w) {
-  const modal   = document.getElementById('modal');
+  const modal = document.getElementById('modal');
   const content = document.getElementById('modal-content');
   if (!modal || !content) return;
 
@@ -164,7 +208,7 @@ function closeModal() {
 
 function initModal() {
   const closeBtn = document.getElementById('modal-close');
-  const modal    = document.getElementById('modal');
+  const modal = document.getElementById('modal');
   if (!closeBtn || !modal) return;
 
   closeBtn.addEventListener('click', closeModal);

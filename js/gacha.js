@@ -18,11 +18,11 @@ const IDENTITIES = [
   'Undefined Entity',
 ];
 
-// Pixel avatar color palette (dark → purple/cyan/gold)
+// Pixel avatar color palette (라이트 테마 기반 — 레드/블루/다크 계열)
 const AVATAR_PALETTES = [
-  ['#8B5CF6', '#22D3EE', '#FBBF24', '#111118', '#0B0B0F'],
-  ['#22D3EE', '#8B5CF6', '#FFFFFF', '#111118', '#0B0B0F'],
-  ['#FBBF24', '#8B5CF6', '#22D3EE', '#111118', '#0B0B0F'],
+  ['#D11A2A', '#1E3A8A', '#111111', '#E0DDD6', '#F7F4EE'],
+  ['#1E3A8A', '#D11A2A', '#333333', '#DDDDDD', '#F0EDE6'],
+  ['#111111', '#D11A2A', '#1E3A8A', '#CCCCCC', '#EEEBE3'],
 ];
 
 // 8×8 pixel avatar patterns (1 = accent, 0 = dark, 2 = mid, 3 = bright)
