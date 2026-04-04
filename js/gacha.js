@@ -1,33 +1,32 @@
 /* ============================================
-   gacha.js — Creator Generator
+   gacha.js — 미래의 나를 뽑아보세요
    Click → Spin → Glitch → Reveal → CTA
    ============================================ */
 
 const IDENTITIES = [
-  'Creative Chimera',
-  'AI Mystic',
-  'Worldbuilder',
-  'Chaos Designer',
-  'Future Producer',
-  'Experimental Human',
-  'Reality Hacker',
-  'Sound Architect',
-  'Digital Nomad Artist',
-  'Narrative Engineer',
-  'Emotional Technologist',
-  'Undefined Entity',
+  '키메라 창작자',
+  'AI 연금술사',
+  '디지털 방랑자',
+  '세계 설계자',
+  '우주 카페 사장',
+  '감정 프로그래머',
+  '미래 음악가',
+  '시간 여행자',
+  '데이터 무당',
+  '알고리즘 예술가',
+  '사운드 마법사',
+  '???',
 ];
 
-// Pixel avatar color palette (라이트 테마 기반 — 레드/블루/다크 계열)
+// 라이트 테마 픽셀 팔레트
 const AVATAR_PALETTES = [
   ['#D11A2A', '#1E3A8A', '#111111', '#E0DDD6', '#F7F4EE'],
   ['#1E3A8A', '#D11A2A', '#333333', '#DDDDDD', '#F0EDE6'],
   ['#111111', '#D11A2A', '#1E3A8A', '#CCCCCC', '#EEEBE3'],
 ];
 
-// 8×8 pixel avatar patterns (1 = accent, 0 = dark, 2 = mid, 3 = bright)
 const AVATAR_PATTERNS = [
-  // Pattern A — face-like
+  // Pattern A — 얼굴형
   [0,0,1,1,1,1,0,0,
    0,1,2,2,2,2,1,0,
    1,2,3,2,2,3,2,1,
@@ -36,7 +35,7 @@ const AVATAR_PATTERNS = [
    1,2,2,3,3,2,2,1,
    0,1,2,2,2,2,1,0,
    0,0,1,1,1,1,0,0],
-  // Pattern B — abstract gem
+  // Pattern B — 보석형
   [0,0,0,1,1,0,0,0,
    0,0,1,2,2,1,0,0,
    0,1,2,3,3,2,1,0,
@@ -45,7 +44,7 @@ const AVATAR_PATTERNS = [
    0,1,2,3,3,2,1,0,
    0,0,1,2,2,1,0,0,
    0,0,0,1,1,0,0,0],
-  // Pattern C — star burst
+  // Pattern C — 스타버스트
   [0,0,0,1,1,0,0,0,
    0,1,0,2,2,0,1,0,
    0,0,2,3,3,2,0,0,
@@ -59,10 +58,8 @@ const AVATAR_PATTERNS = [
 function buildPixelAvatar(patternIdx, paletteIdx) {
   const grid = document.getElementById('pixel-grid');
   if (!grid) return;
-
   const pattern = AVATAR_PATTERNS[patternIdx % AVATAR_PATTERNS.length];
   const palette = AVATAR_PALETTES[paletteIdx % AVATAR_PALETTES.length];
-
   grid.innerHTML = '';
   pattern.forEach((val) => {
     const cell = document.createElement('div');
@@ -77,50 +74,40 @@ function randomInt(max) {
 }
 
 function initGacha() {
-  const btn = document.getElementById('gacha-btn');
+  const btn        = document.getElementById('gacha-btn');
   const identityEl = document.getElementById('gacha-identity');
-  const avatar = document.getElementById('gacha-avatar');
-  const cta = document.getElementById('gacha-cta');
+  const avatar     = document.getElementById('gacha-avatar');
+  const cta        = document.getElementById('gacha-cta');
 
   if (!btn || !identityEl) return;
 
-  // Build initial avatar
   buildPixelAvatar(0, 0);
 
   btn.addEventListener('click', () => {
     btn.disabled = true;
     cta.classList.add('hidden');
 
-    // 1. Avatar spin start
     avatar.classList.remove('result');
     avatar.classList.add('spinning');
-
-    // 2. Glitch phase — rapidly cycle through identities
     identityEl.classList.remove('revealed');
     identityEl.classList.add('glitching');
 
     let glitchCount = 0;
-    const glitchTotal = 18; // cycles before slowing
+    const glitchTotal = 20;
     const glitchInterval = setInterval(() => {
       identityEl.textContent = IDENTITIES[randomInt(IDENTITIES.length)];
-
-      // Also swap pixel pattern during spin
       buildPixelAvatar(randomInt(AVATAR_PATTERNS.length), randomInt(AVATAR_PALETTES.length));
-
       glitchCount++;
-
-      // 3. Slow down phase
       if (glitchCount >= glitchTotal) {
         clearInterval(glitchInterval);
         slowDown();
       }
-    }, 80);
+    }, 75);
 
-    // 4. Slow-down → final reveal
     function slowDown() {
       const finalIdentity = IDENTITIES[randomInt(IDENTITIES.length)];
       let slowCount = 0;
-      const slowSteps = [160, 260, 380, 500]; // increasing delay
+      const slowSteps = [150, 250, 370, 500];
 
       function tick() {
         if (slowCount < slowSteps.length) {
@@ -134,27 +121,15 @@ function initGacha() {
       tick();
     }
 
-    // 5. Final reveal
     function reveal(identity) {
-      // Stop spin
       avatar.classList.remove('spinning');
       avatar.classList.add('result');
-
-      // Set final pixel
-      buildPixelAvatar(randomInt(AVATAR_PATTERNS.length), 2); // gold palette on result
-
-      // Set final identity text with reveal style
+      buildPixelAvatar(randomInt(AVATAR_PATTERNS.length), 2);
       identityEl.classList.remove('glitching');
       identityEl.textContent = identity;
-
-      // Slight delay then apply revealed style
       setTimeout(() => {
         identityEl.classList.add('revealed');
-
-        // Show CTA
         cta.classList.remove('hidden');
-
-        // Re-enable button
         btn.disabled = false;
       }, 200);
     }
